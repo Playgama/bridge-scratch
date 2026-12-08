@@ -16,6 +16,7 @@
             this._multiplayerLastError = ''
             this._multiplayerLastRooms = []
             this._multiplayerLastRegions = []
+            this._multiplayerInviteLink = ''
             this._multiplayerLastPlayer = null
             this._multiplayerLastMessage = null
             this._multiplayerRoomLeftReason = ''
@@ -629,6 +630,11 @@
                         text: 'is multiplayer invite supported?'
                     },
                     {
+                        opcode: 'multiplayerIsInviteLinkSupported',
+                        blockType: Scratch.BlockType.BOOLEAN,
+                        text: 'is multiplayer invite link supported?'
+                    },
+                    {
                         opcode: 'multiplayerLaunchRoomId',
                         blockType: Scratch.BlockType.REPORTER,
                         text: 'multiplayer launch room id'
@@ -844,6 +850,16 @@
                                 defaultValue: ''
                             }
                         }
+                    },
+                    {
+                        opcode: 'multiplayerGetInviteLink',
+                        blockType: Scratch.BlockType.COMMAND,
+                        text: 'get multiplayer invite link'
+                    },
+                    {
+                        opcode: 'multiplayerInviteLink',
+                        blockType: Scratch.BlockType.REPORTER,
+                        text: 'multiplayer invite link'
                     },
                     {
                         opcode: 'multiplayerWhenRoomLeft',
@@ -1667,6 +1683,14 @@
             return window.bridge.multiplayer.isInviteSupported
         }
 
+        multiplayerIsInviteLinkSupported() {
+            if (!this._canUseMultiplayer()) {
+                return false
+            }
+
+            return window.bridge.multiplayer.isInviteLinkSupported
+        }
+
         multiplayerLaunchRoomId() {
             if (!this._canUseMultiplayer()) {
                 return ''
@@ -1806,6 +1830,18 @@
             this._applyMultiplayerFields(options)
 
             return this._multiplayerRequest(() => window.bridge.multiplayer.inviteToRoom(options))
+        }
+
+        multiplayerGetInviteLink() {
+            this._multiplayerInviteLink = ''
+            return this._multiplayerRequest(
+                () => window.bridge.multiplayer.getInviteLink(),
+                (link) => { this._multiplayerInviteLink = link || '' }
+            )
+        }
+
+        multiplayerInviteLink() {
+            return this._multiplayerInviteLink
         }
 
         multiplayerRoomLeftReason() {
