@@ -182,6 +182,22 @@
                         text: 'is device type = TV?'
                     },
 
+                    // player
+                    {
+                        blockType: Scratch.BlockType.LABEL,
+                        text: 'Player'
+                    },
+                    {
+                        opcode: 'playerIsEditProfileSupported',
+                        blockType: Scratch.BlockType.BOOLEAN,
+                        text: 'is edit player profile supported?'
+                    },
+                    {
+                        opcode: 'playerEditProfile',
+                        blockType: Scratch.BlockType.COMMAND,
+                        text: 'edit player profile'
+                    },
+
                     // storage
                     {
                         blockType: Scratch.BlockType.LABEL,
@@ -1336,6 +1352,24 @@
 
         deviceTypeIsTV() {
             return this.deviceType() === 'tv'
+        }
+
+
+        // player
+        playerIsEditProfileSupported() {
+            if (!this._canUseBridge()) {
+                return false
+            }
+
+            return window.bridge.player.isEditProfileSupported
+        }
+
+        playerEditProfile() {
+            if (!this._canUseBridge()) {
+                return Promise.reject()
+            }
+
+            return window.bridge.player.editProfile()
         }
 
 
