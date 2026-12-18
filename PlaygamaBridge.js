@@ -690,7 +690,7 @@
                     {
                         opcode: 'multiplayerCreateRoom',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'create multiplayer room, max players [MAX_PLAYERS], visible [IS_VISIBLE], player name [PLAYER_NAME]',
+                        text: 'create multiplayer room, max players [MAX_PLAYERS], visible [IS_VISIBLE]',
                         arguments: {
                             MAX_PLAYERS: {
                                 type: Scratch.ArgumentType.STRING,
@@ -700,23 +700,15 @@
                                 type: Scratch.ArgumentType.STRING,
                                 menu: 'MULTIPLAYER_BOOLEAN',
                                 defaultValue: 'false'
-                            },
-                            PLAYER_NAME: {
-                                type: Scratch.ArgumentType.STRING,
-                                defaultValue: ''
                             }
                         }
                     },
                     {
                         opcode: 'multiplayerJoinRoom',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'join multiplayer room [ROOM_ID], player name [PLAYER_NAME]',
+                        text: 'join multiplayer room [ROOM_ID]',
                         arguments: {
                             ROOM_ID: {
-                                type: Scratch.ArgumentType.STRING,
-                                defaultValue: ''
-                            },
-                            PLAYER_NAME: {
                                 type: Scratch.ArgumentType.STRING,
                                 defaultValue: ''
                             }
@@ -725,13 +717,9 @@
                     {
                         opcode: 'multiplayerJoinOrCreateRoom',
                         blockType: Scratch.BlockType.COMMAND,
-                        text: 'join or create multiplayer room, max players [MAX_PLAYERS], player name [PLAYER_NAME]',
+                        text: 'join or create multiplayer room, max players [MAX_PLAYERS]',
                         arguments: {
                             MAX_PLAYERS: {
-                                type: Scratch.ArgumentType.STRING,
-                                defaultValue: ''
-                            },
-                            PLAYER_NAME: {
                                 type: Scratch.ArgumentType.STRING,
                                 defaultValue: ''
                             }
@@ -1756,7 +1744,6 @@
             const maxPlayers = this._parsePositiveNumber(args.MAX_PLAYERS)
             if (maxPlayers !== undefined) options.maxPlayers = maxPlayers
             options.isVisible = Scratch.Cast.toBoolean(args.IS_VISIBLE)
-            if (args.PLAYER_NAME !== '') options.playerName = args.PLAYER_NAME
             this._applyMultiplayerFields(options)
 
             return this._multiplayerRequest(() => window.bridge.multiplayer.createRoom(options))
@@ -1764,7 +1751,6 @@
 
         multiplayerJoinRoom(args) {
             const options = {}
-            if (args.PLAYER_NAME !== '') options.playerName = args.PLAYER_NAME
             this._applyMultiplayerFields(options)
 
             return this._multiplayerRequest(() => window.bridge.multiplayer.joinRoom(args.ROOM_ID, options))
@@ -1774,7 +1760,6 @@
             const options = {}
             const maxPlayers = this._parsePositiveNumber(args.MAX_PLAYERS)
             if (maxPlayers !== undefined) options.maxPlayers = maxPlayers
-            if (args.PLAYER_NAME !== '') options.playerName = args.PLAYER_NAME
             this._applyMultiplayerFields(options)
 
             return this._multiplayerRequest(() => window.bridge.multiplayer.joinOrCreateRoom(options))
